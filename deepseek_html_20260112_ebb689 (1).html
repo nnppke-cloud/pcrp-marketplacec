@@ -1,0 +1,3083 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PCRP - Маркетплейс игровых и офисных ПК</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #007bff;
+            --secondary: #28a745;
+            --dark: #343a40;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Шапка */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--primary);
+            background-color: rgba(0, 123, 255, 0.1);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            padding: 8px 35px 8px 15px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            width: 250px;
+            transition: var(--transition);
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary);
+            width: 300px;
+        }
+
+        .search-box i {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+
+        .cart-icon, .user-icon {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--secondary);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        /* Основной контент */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Каталог */
+        .filters {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            margin-bottom: 25px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .filter-group label {
+            font-weight: 500;
+            color: var(--dark);
+            font-size: 0.9rem;
+        }
+
+        select, input[type="range"] {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background-color: white;
+        }
+
+        .price-range {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .price-range span {
+            font-weight: 500;
+            color: var(--primary);
+            min-width: 80px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-img {
+            height: 180px;
+            background-color: #55595C;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-category {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .gaming {
+            background-color: rgba(220, 53, 69, 0.1);
+            color: #dc3545;
+        }
+
+        .office {
+            background-color: rgba(0, 123, 255, 0.1);
+            color: var(--primary);
+        }
+
+        .product-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            height: 50px;
+            overflow: hidden;
+        }
+
+        .product-specs {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-bottom: 15px;
+            height: 60px;
+            overflow: hidden;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+        }
+
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+        }
+
+        .btn-success {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #1e7e34;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(0, 123, 255, 0.1);
+        }
+
+        /* Модальные окна */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1100;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        /* Формы */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        /* Корзина */
+        .cart-items {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+
+        .cart-item {
+            display: flex;
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            align-items: center;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-item-img {
+            width: 100px;
+            height: 70px;
+            background-color: #55595C;
+            margin-right: 20px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8rem;
+            text-align: center;
+        }
+
+        .cart-item-details {
+            flex-grow: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-specs {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .cart-item-price {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin: 0 20px;
+            min-width: 120px;
+            text-align: right;
+        }
+
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0 20px;
+        }
+
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: #f0f0f0;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .quantity {
+            font-weight: 600;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .cart-item-remove {
+            background: none;
+            border: none;
+            color: #dc3545;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        .cart-summary {
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .summary-total {
+            font-size: 1.4rem;
+            font-weight: 700;
+            border-top: 2px solid #eee;
+            padding-top: 15px;
+            margin-top: 15px;
+        }
+
+        /* Подвал */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 40px 5% 20px;
+            margin-top: 50px;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .footer-section h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--light);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid #444;
+            color: #bbb;
+            font-size: 0.9rem;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 992px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .search-box input {
+                width: 200px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .cart-item {
+                flex-wrap: wrap;
+            }
+            
+            .cart-item-price, .cart-item-quantity {
+                margin-top: 15px;
+            }
+            
+            .filters {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .search-box {
+                flex-grow: 1;
+            }
+        }
+
+        /* Утилиты */
+        .text-center {
+            text-align: center;
+        }
+        
+        .mb-20 {
+            margin-bottom: 20px;
+        }
+        
+        .mt-20 {
+            margin-top: 20px;
+        }
+        
+        .mb-30 {
+            margin-bottom: 30px;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .alert {
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+        
+        .alert-success {
+            background-color: rgba(40, 167, 69, 0.1);
+            border: 1px solid rgba(40, 167, 69, 0.3);
+            color: #155724;
+        }
+        
+        .alert-error {
+            background-color: rgba(220, 53, 69, 0.1);
+            border: 1px solid rgba(220, 53, 69, 0.3);
+            color: #721c24;
+        }
+        
+        .d-flex {
+            display: flex;
+        }
+        
+        .justify-between {
+            justify-content: space-between;
+        }
+        
+        .align-center {
+            align-items: center;
+        }
+        
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 20px;
+        }
+        
+        .tab {
+            padding: 12px 20px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            font-weight: 500;
+        }
+        
+        .tab.active {
+            border-bottom-color: var(--primary);
+            color: var(--primary);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            box-shadow: var(--shadow);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        tr:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .chat-widget {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1001;
+        }
+        
+        .chat-toggle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+            cursor: pointer;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .chat-container {
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            width: 350px;
+            height: 500px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+            display: none;
+            flex-direction: column;
+        }
+        
+        .chat-container.active {
+            display: flex;
+        }
+        
+        .chat-header {
+            padding: 15px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 8px 8px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .chat-messages {
+            flex-grow: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .message {
+            max-width: 80%;
+            padding: 10px 15px;
+            border-radius: 18px;
+            word-wrap: break-word;
+        }
+        
+        .message.user {
+            align-self: flex-end;
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .message.admin {
+            align-self: flex-start;
+            background-color: #f0f0f0;
+            color: #333;
+        }
+        
+        .chat-input {
+            padding: 15px;
+            border-top: 1px solid #eee;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .chat-input input {
+            flex-grow: 1;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+        }
+        
+        .chat-input button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        
+        .product-detail-img {
+            height: 300px;
+            background-color: #55595C;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+        
+        .reviews {
+            margin-top: 30px;
+        }
+        
+        .review {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка -->
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo" onclick="showPage('home'); return false;">
+                <i class="fas fa-desktop"></i>
+                <span>PCRP</span>
+            </a>
+            
+            <nav>
+                <ul>
+                    <li><a href="#" class="nav-link active" data-page="home">Главная</a></li>
+                    <li><a href="#" class="nav-link" data-page="catalog">Каталог</a></li>
+                    <li><a href="#" class="nav-link" data-page="cart">Корзина <span id="cart-header-count" class="cart-count hidden">0</span></a></li>
+                    <li><a href="#" class="nav-link" data-page="profile">Личный кабинет</a></li>
+                    <li><a href="#" class="nav-link" data-page="chat">Чат</a></li>
+                    <li id="admin-nav-item" class="hidden"><a href="#" class="nav-link" data-page="admin">Админка</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-actions">
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="Поиск товаров...">
+                    <i class="fas fa-search"></i>
+                </div>
+                
+                <div class="user-icon" onclick="showPage('profile')">
+                    <i class="fas fa-user-circle" style="font-size: 1.5rem;"></i>
+                </div>
+                
+                <div class="cart-icon" onclick="showPage('cart')">
+                    <i class="fas fa-shopping-cart" style="font-size: 1.5rem;"></i>
+                    <span id="cart-icon-count" class="cart-count hidden">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <main class="container">
+        <!-- Главная страница -->
+        <div id="home-page" class="page active">
+            <div class="text-center mb-30">
+                <h1>Добро пожаловать в PCRP</h1>
+                <p>Лучший маркетплейс для покупки игровых и офисных компьютеров</p>
+                <button class="btn btn-primary mt-20" onclick="showPage('catalog')">Перейти в каталог</button>
+            </div>
+            
+            <div class="mb-30">
+                <h2 class="text-center mb-20">Популярные товары</h2>
+                <div id="featured-products" class="products-grid">
+                    <!-- Популярные товары будут загружены через JS -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- Каталог товаров -->
+        <div id="catalog-page" class="page">
+            <h1 class="mb-20">Каталог товаров</h1>
+            
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="category-filter">Категория</label>
+                    <select id="category-filter">
+                        <option value="all">Все товары</option>
+                        <option value="gaming">Игровые ПК</option>
+                        <option value="office">Офисные ПК</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="sort-by">Сортировка</label>
+                    <select id="sort-by">
+                        <option value="default">По умолчанию</option>
+                        <option value="price_asc">По цене (возр.)</option>
+                        <option value="price_desc">По цене (убыв.)</option>
+                        <option value="name_asc">По названию (А-Я)</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="price-range">Цена, руб.</label>
+                    <div class="price-range">
+                        <span id="price-min">30 000</span>
+                        <input type="range" id="price-range" min="30000" max="400000" step="10000" value="400000">
+                        <span id="price-max">400 000</span>
+                    </div>
+                </div>
+                
+                <button class="btn btn-outline" onclick="resetFilters()">Сбросить фильтры</button>
+            </div>
+            
+            <div id="products-container" class="products-grid">
+                <!-- Товары будут загружены через JS -->
+            </div>
+        </div>
+        
+        <!-- Корзина -->
+        <div id="cart-page" class="page">
+            <h1 class="mb-20">Корзина</h1>
+            
+            <div id="cart-empty" class="text-center">
+                <p>Ваша корзина пуста</p>
+                <button class="btn btn-primary mt-20" onclick="showPage('catalog')">Перейти в каталог</button>
+            </div>
+            
+            <div id="cart-content" class="hidden">
+                <div class="cart-items" id="cart-items-list">
+                    <!-- Товары в корзине будут загружены через JS -->
+                </div>
+                
+                <div class="cart-summary">
+                    <div class="summary-row">
+                        <span>Промокод</span>
+                        <div class="d-flex align-center" style="gap: 10px;">
+                            <input type="text" id="promo-code" placeholder="Введите промокод" class="form-control" style="width: 200px;">
+                            <button class="btn btn-outline" onclick="applyPromo()">Применить</button>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-row">
+                        <span>Товары</span>
+                        <span id="cart-subtotal">0 руб.</span>
+                    </div>
+                    
+                    <div class="summary-row hidden" id="discount-row">
+                        <span>Скидка</span>
+                        <span id="cart-discount">0 руб.</span>
+                    </div>
+                    
+                    <div class="summary-row summary-total">
+                        <span>Итого</span>
+                        <span id="cart-total">0 руб.</span>
+                    </div>
+                    
+                    <button class="btn btn-success" style="width: 100%; padding: 15px; font-size: 1.1rem; margin-top: 20px;" onclick="checkout()">Оформить заказ</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Профиль / Личный кабинет -->
+        <div id="profile-page" class="page">
+            <h1 class="mb-20">Личный кабинет</h1>
+            
+            <div id="auth-required" class="text-center">
+                <p>Для доступа к личному кабинету необходимо авторизоваться</p>
+                <div class="d-flex justify-between mt-20" style="max-width: 400px; margin: 0 auto;">
+                    <button class="btn btn-primary" onclick="showAuthModal('login')">Войти</button>
+                    <button class="btn btn-outline" onclick="showAuthModal('register')">Зарегистрироваться</button>
+                </div>
+            </div>
+            
+            <div id="profile-content" class="hidden">
+                <div class="tabs">
+                    <div class="tab active" data-tab="orders">Мои заказы</div>
+                    <div class="tab" data-tab="addresses">Адреса</div>
+                    <div class="tab" data-tab="profile-info">Профиль</div>
+                </div>
+                
+                <div id="orders-tab" class="tab-content active">
+                    <h3>Мои заказы</h3>
+                    <div id="user-orders">
+                        <!-- Заказы пользователя будут загружены через JS -->
+                    </div>
+                </div>
+                
+                <div id="addresses-tab" class="tab-content">
+                    <h3>Мои адреса</h3>
+                    <div id="user-addresses">
+                        <!-- Адреса пользователя будут загружены через JS -->
+                    </div>
+                    <button class="btn btn-primary mt-20" onclick="showAddressModal()">Добавить адрес</button>
+                </div>
+                
+                <div id="profile-info-tab" class="tab-content">
+                    <h3>Информация профиля</h3>
+                    <div class="mb-20">
+                        <p><strong>Имя пользователя:</strong> <span id="profile-username"></span></p>
+                        <p><strong>Email:</strong> <span id="profile-email"></span></p>
+                        <p><strong>Баланс:</strong> <span id="profile-balance" class="product-price"></span> руб.</p>
+                    </div>
+                    <button class="btn btn-outline" onclick="logout()">Выйти</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Админ-панель -->
+        <div id="admin-page" class="page">
+            <h1 class="mb-20">Админ-панель</h1>
+            
+            <div id="admin-auth-required" class="text-center">
+                <p>Доступно только для администратора</p>
+                <button class="btn btn-primary mt-20" onclick="showAuthModal('login')">Войти</button>
+            </div>
+            
+            <div id="admin-content" class="hidden">
+                <div class="tabs">
+                    <div class="tab active" data-tab="admin-products">Товары</div>
+                    <div class="tab" data-tab="admin-users">Пользователи</div>
+                    <div class="tab" data-tab="admin-orders">Заказы</div>
+                    <div class="tab" data-tab="admin-chat">Чат поддержки</div>
+                </div>
+                
+                <div id="admin-products-tab" class="tab-content active">
+                    <div class="d-flex justify-between align-center mb-20">
+                        <h3>Управление товарами</h3>
+                        <button class="btn btn-primary" onclick="showProductModal(null)">Добавить товар</button>
+                    </div>
+                    <div id="admin-products-list">
+                        <!-- Товары для админа будут загружены через JS -->
+                    </div>
+                </div>
+                
+                <div id="admin-users-tab" class="tab-content">
+                    <h3>Управление пользователями</h3>
+                    <div id="admin-users-list">
+                        <!-- Пользователи для админа будут загружены через JS -->
+                    </div>
+                </div>
+                
+                <div id="admin-orders-tab" class="tab-content">
+                    <h3>Управление заказами</h3>
+                    <div id="admin-orders-list">
+                        <!-- Заказы для админа будут загружены через JS -->
+                    </div>
+                </div>
+                
+                <div id="admin-chat-tab" class="tab-content">
+                    <h3>Чат поддержки</h3>
+                    <div id="admin-chat-content">
+                        <!-- Чат для админа будет загружен через JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Чат -->
+        <div id="chat-page" class="page">
+            <h1 class="mb-20">Чат поддержки</h1>
+            
+            <div id="chat-auth-required" class="text-center">
+                <p>Для доступа к чату необходимо авторизоваться</p>
+                <div class="d-flex justify-between mt-20" style="max-width: 400px; margin: 0 auto;">
+                    <button class="btn btn-primary" onclick="showAuthModal('login')">Войти</button>
+                    <button class="btn btn-outline" onclick="showAuthModal('register')">Зарегистрироваться</button>
+                </div>
+            </div>
+            
+            <div id="chat-content" class="hidden">
+                <div class="chat-container active" style="position: relative; width: 100%; height: 500px;">
+                    <div class="chat-header">
+                        <span>Поддержка PCRP</span>
+                    </div>
+                    <div class="chat-messages" id="chat-messages">
+                        <!-- Сообщения будут загружены через JS -->
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" id="chat-message-input" placeholder="Введите сообщение...">
+                        <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Подвал -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>PCRP</h3>
+                <p>Лучший маркетплейс для покупки игровых и офисных компьютеров. Широкий выбор, качественная сборка, отличные цены.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Категории</h3>
+                <ul class="footer-links">
+                    <li><a href="#" onclick="showPage('catalog'); return false;">Игровые ПК</a></li>
+                    <li><a href="#" onclick="showPage('catalog'); return false;">Офисные ПК</a></li>
+                    <li><a href="#" onclick="showPage('catalog'); return false;">Все товары</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Контакты</h3>
+                <ul class="footer-links">
+                    <li><i class="fas fa-phone"></i> 8-800-555-35-35</li>
+                    <li><i class="fas fa-envelope"></i> support@pcrp.ru</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Москва, ул. Компьютерная, 15</li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Помощь</h3>
+                <ul class="footer-links">
+                    <li><a href="#" onclick="showPage('chat'); return false;">Поддержка</a></li>
+                    <li><a href="#">Доставка и оплата</a></li>
+                    <li><a href="#">Гарантия</a></li>
+                    <li><a href="#">Возврат товара</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 PCRP. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <!-- Модальные окна -->
+    
+    <!-- Модальное окно авторизации/регистрации -->
+    <div id="auth-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title" id="auth-modal-title">Вход в аккаунт</div>
+                <button class="modal-close" onclick="closeModal('auth-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="auth-tabs" class="tabs" style="margin-bottom: 20px;">
+                    <div class="tab active" onclick="switchAuthTab('login')">Вход</div>
+                    <div class="tab" onclick="switchAuthTab('register')">Регистрация</div>
+                </div>
+                
+                <div id="login-form" class="auth-form">
+                    <div class="form-group">
+                        <label for="login-username">Имя пользователя</label>
+                        <input type="text" id="login-username" class="form-control" placeholder="Введите имя пользователя">
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Пароль</label>
+                        <input type="password" id="login-password" class="form-control" placeholder="Введите пароль">
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%;" onclick="login()">Войти</button>
+                    <div id="login-error" class="alert alert-error hidden mt-20"></div>
+                </div>
+                
+                <div id="register-form" class="auth-form hidden">
+                    <div class="form-group">
+                        <label for="register-username">Имя пользователя</label>
+                        <input type="text" id="register-username" class="form-control" placeholder="Введите имя пользователя">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-email">Email</label>
+                        <input type="email" id="register-email" class="form-control" placeholder="Введите email">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">Пароль</label>
+                        <input type="password" id="register-password" class="form-control" placeholder="Введите пароль">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password-confirm">Подтвердите пароль</label>
+                        <input type="password" id="register-password-confirm" class="form-control" placeholder="Повторите пароль">
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%;" onclick="register()">Зарегистрироваться</button>
+                    <div id="register-error" class="alert alert-error hidden mt-20"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Модальное окно товара -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title" id="product-modal-title">Просмотр товара</div>
+                <button class="modal-close" onclick="closeModal('product-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="product-detail">
+                    <!-- Детали товара будут загружены через JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Модальное окно адреса -->
+    <div id="address-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title" id="address-modal-title">Добавление адреса</div>
+                <button class="modal-close" onclick="closeModal('address-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="address-name">Название адреса</label>
+                    <input type="text" id="address-name" class="form-control" placeholder="Например: Дом, Работа">
+                </div>
+                <div class="form-group">
+                    <label for="address-text">Адрес</label>
+                    <textarea id="address-text" class="form-control" rows="3" placeholder="Введите полный адрес доставки"></textarea>
+                </div>
+                <button class="btn btn-primary" style="width: 100%;" onclick="saveAddress()">Сохранить адрес</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Модальное окно добавления/редактирования товара (админ) -->
+    <div id="admin-product-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title" id="admin-product-modal-title">Добавление товара</div>
+                <button class="modal-close" onclick="closeModal('admin-product-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="admin-product-name">Название товара</label>
+                    <input type="text" id="admin-product-name" class="form-control" placeholder="Введите название товара">
+                </div>
+                <div class="form-group">
+                    <label for="admin-product-category">Категория</label>
+                    <select id="admin-product-category" class="form-control">
+                        <option value="gaming">Игровой ПК</option>
+                        <option value="office">Офисный ПК</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="admin-product-price">Цена, руб.</label>
+                    <input type="number" id="admin-product-price" class="form-control" placeholder="Введите цену">
+                </div>
+                <div class="form-group">
+                    <label for="admin-product-stock">Количество на складе</label>
+                    <input type="number" id="admin-product-stock" class="form-control" placeholder="Введите количество">
+                </div>
+                <div class="form-group">
+                    <label for="admin-product-specs">Характеристики</label>
+                    <textarea id="admin-product-specs" class="form-control" rows="3" placeholder="Введите характеристики товара"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="admin-product-description">Описание</label>
+                    <textarea id="admin-product-description" class="form-control" rows="4" placeholder="Введите описание товара"></textarea>
+                </div>
+                <div class="d-flex justify-between">
+                    <button class="btn btn-primary" onclick="saveProduct()">Сохранить товар</button>
+                    <button class="btn btn-outline" onclick="closeModal('admin-product-modal')">Отмена</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Модальное окно чека -->
+    <div id="receipt-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">Чек заказа</div>
+                <button class="modal-close" onclick="closeModal('receipt-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="receipt-content">
+                    <!-- Чек будет загружен через JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Виджет чата -->
+    <div class="chat-widget">
+        <button class="chat-toggle" onclick="toggleChatWidget()">
+            <i class="fas fa-comments"></i>
+        </button>
+        <div class="chat-container" id="chat-widget-container">
+            <div class="chat-header">
+                <span>Поддержка PCRP</span>
+                <button class="modal-close" onclick="toggleChatWidget()" style="background: none; border: none; color: white; font-size: 1.2rem;">&times;</button>
+            </div>
+            <div class="chat-messages" id="chat-widget-messages">
+                <!-- Сообщения будут загружены через JS -->
+            </div>
+            <div class="chat-input">
+                <input type="text" id="chat-widget-input" placeholder="Введите сообщение...">
+                <button onclick="sendWidgetMessage()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // PCRP - Маркетплейс игровых и офисных ПК
+        // Основной JavaScript код
+        
+        // Константы для localStorage
+        const STORAGE_KEYS = {
+            USERS: 'pcrp_users',
+            PRODUCTS: 'pcrp_products',
+            CHAT: 'pcrp_chat',
+            CURRENT_USER: 'pcrp_current_user'
+        };
+
+        // Инициализация приложения
+        document.addEventListener('DOMContentLoaded', function() {
+            initApp();
+            
+            // Обработчики событий
+            setupEventListeners();
+            
+            // Показать главную страницу по умолчанию
+            showPage('home');
+        });
+
+        // Инициализация данных приложения
+        function initApp() {
+            // Проверяем и инициализируем данные в localStorage
+            initStorage();
+            
+            // Загружаем текущего пользователя
+            loadCurrentUser();
+            
+            // Инициализируем корзину
+            initCart();
+            
+            // Загружаем товары
+            loadProducts();
+            
+            // Загружаем чат
+            loadChat();
+        }
+
+        // Инициализация данных в localStorage
+        function initStorage() {
+            // Пользователи
+            if (!localStorage.getItem(STORAGE_KEYS.USERS)) {
+                // Создаем администратора по умолчанию
+                const adminUser = {
+                    id: 1,
+                    username: 'Denisik',
+                    email: 'admin@pcrp.ru',
+                    password: hashPassword('21012015Nikita'),
+                    role: 'admin',
+                    balance: 0,
+                    addresses: [],
+                    orders: []
+                };
+                
+                localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify([adminUser]));
+            }
+            
+            // Товары
+            if (!localStorage.getItem(STORAGE_KEYS.PRODUCTS)) {
+                // Генерируем 90 товаров
+                const products = generateProducts();
+                localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(products));
+            }
+            
+            // Чат
+            if (!localStorage.getItem(STORAGE_KEYS.CHAT)) {
+                localStorage.setItem(STORAGE_KEYS.CHAT, JSON.stringify([]));
+            }
+        }
+
+        // Генерация 90 товаров
+        function generateProducts() {
+            const products = [];
+            let id = 1;
+            
+            // Игровые ПК (60 штук)
+            const gamingCPUs = ['Ryzen 5 5600X', 'Ryzen 7 5800X', 'Core i5-12400F', 'Core i7-12700K', 'Ryzen 9 5900X', 'Core i9-12900K'];
+            const gamingGPUs = ['RTX 3060', 'RTX 4060', 'RTX 4070', 'RX 6700 XT', 'RTX 3080', 'RX 6800 XT'];
+            const gamingRAM = ['16GB DDR4', '32GB DDR4', '32GB DDR5', '64GB DDR4', '64GB DDR5'];
+            const gamingStorage = ['512GB SSD', '1TB SSD', '2TB SSD', '1TB SSD + 2TB HDD', '2TB NVMe'];
+            
+            for (let i = 0; i < 60; i++) {
+                const cpu = gamingCPUs[Math.floor(Math.random() * gamingCPUs.length)];
+                const gpu = gamingGPUs[Math.floor(Math.random() * gamingGPUs.length)];
+                const ram = gamingRAM[Math.floor(Math.random() * gamingRAM.length)];
+                const storage = gamingStorage[Math.floor(Math.random() * gamingStorage.length)];
+                
+                const price = Math.floor(Math.random() * (400000 - 80000 + 1)) + 80000;
+                const priceRounded = Math.round(price / 5000) * 5000;
+                
+                products.push({
+                    id: id++,
+                    name: `Игровой ПК "${getRandomGamingName()}"`,
+                    category: 'gaming',
+                    price: priceRounded,
+                    stock: Math.floor(Math.random() * 10) + 1,
+                    specs: `CPU: ${cpu}, GPU: ${gpu}, RAM: ${ram}, Накопитель: ${storage}`,
+                    description: `Мощный игровой компьютер для самых требовательных игр. ${cpu} и ${gpu} обеспечивают высокий FPS в любых играх. ${ram} оперативной памяти позволяют комфортно работать в многозадачном режиме.`,
+                    image: 'gaming'
+                });
+            }
+            
+            // Офисные ПК (30 штук)
+            const officeCPUs = ['Core i3-12100', 'Ryzen 5 5600G', 'Core i5-12400', 'Ryzen 7 5700G', 'Core i7-12700'];
+            const officeGPUs = ['Встроенная графика', 'RTX 3050', 'RX 6400'];
+            const officeRAM = ['8GB DDR4', '16GB DDR4', '32GB DDR4'];
+            const officeStorage = ['256GB SSD', '512GB SSD', '1TB SSD', '512GB SSD + 1TB HDD'];
+            
+            for (let i = 0; i < 30; i++) {
+                const cpu = officeCPUs[Math.floor(Math.random() * officeCPUs.length)];
+                const gpu = officeGPUs[Math.floor(Math.random() * officeGPUs.length)];
+                const ram = officeRAM[Math.floor(Math.random() * officeRAM.length)];
+                const storage = officeStorage[Math.floor(Math.random() * officeStorage.length)];
+                
+                const price = Math.floor(Math.random() * (100000 - 30000 + 1)) + 30000;
+                const priceRounded = Math.round(price / 5000) * 5000;
+                
+                products.push({
+                    id: id++,
+                    name: `Офисный ПК "${getRandomOfficeName()}"`,
+                    category: 'office',
+                    price: priceRounded,
+                    stock: Math.floor(Math.random() * 15) + 5,
+                    specs: `CPU: ${cpu}, GPU: ${gpu}, RAM: ${ram}, Накопитель: ${storage}`,
+                    description: `Надежный офисный компьютер для работы и повседневных задач. ${cpu} обеспечивает быстродействие в офисных приложениях. Идеально подходит для работы с документами, интернетом и мультимедиа.`,
+                    image: 'office'
+                });
+            }
+            
+            return products;
+        }
+
+        // Генерация случайных названий для игровых ПК
+        function getRandomGamingName() {
+            const names = ['Вулкан', 'Титан', 'Циклон', 'Гром', 'Молния', 'Буран', 'Ураган', 'Орёл', 'Феникс', 'Дракон', 'Волк', 'Ястреб', 'Грифон', 'Кентавр', 'Сапфир', 'Рубин', 'Изумруд', 'Топаз', 'Оникс', 'Аметист'];
+            return names[Math.floor(Math.random() * names.length)];
+        }
+
+        // Генерация случайных названий для офисных ПК
+        function getRandomOfficeName() {
+            const names = ['Офис', 'Стандарт', 'Базовый', 'Профи', 'Элит', 'Комфорт', 'Премиум', 'Эконом', 'Оптима', 'Классик', 'Модуль', 'Формат', 'Лайт', 'Плюс', 'Мини', 'Макси'];
+            return names[Math.floor(Math.random() * names.length)];
+        }
+
+        // Хэширование пароля (упрощенное для демонстрации)
+        function hashPassword(password) {
+            // В реальном проекте используйте надежные методы хэширования
+            return btoa(password.split('').reverse().join(''));
+        }
+
+        // Проверка пароля
+        function checkPassword(inputPassword, hashedPassword) {
+            return hashPassword(inputPassword) === hashedPassword;
+        }
+
+        // Загрузка текущего пользователя
+        function loadCurrentUser() {
+            const currentUserStr = sessionStorage.getItem(STORAGE_KEYS.CURRENT_USER);
+            if (currentUserStr) {
+                window.currentUser = JSON.parse(currentUserStr);
+                updateUIForUser();
+            } else {
+                window.currentUser = null;
+            }
+        }
+
+        // Обновление интерфейса в зависимости от пользователя
+        function updateUIForUser() {
+            const isLoggedIn = window.currentUser !== null;
+            const isAdmin = isLoggedIn && window.currentUser.role === 'admin';
+            
+            // Обновление навигации
+            document.getElementById('admin-nav-item').classList.toggle('hidden', !isAdmin);
+            
+            // Обновление содержимого страниц
+            document.getElementById('auth-required').classList.toggle('hidden', isLoggedIn);
+            document.getElementById('profile-content').classList.toggle('hidden', !isLoggedIn);
+            
+            document.getElementById('admin-auth-required').classList.toggle('hidden', isAdmin);
+            document.getElementById('admin-content').classList.toggle('hidden', !isAdmin);
+            
+            document.getElementById('chat-auth-required').classList.toggle('hidden', isLoggedIn);
+            document.getElementById('chat-content').classList.toggle('hidden', !isLoggedIn);
+            
+            // Обновление данных профиля
+            if (isLoggedIn) {
+                document.getElementById('profile-username').textContent = window.currentUser.username;
+                document.getElementById('profile-email').textContent = window.currentUser.email;
+                document.getElementById('profile-balance').textContent = window.currentUser.balance.toLocaleString('ru-RU');
+                
+                // Загрузка заказов пользователя
+                loadUserOrders();
+                
+                // Загрузка адресов пользователя
+                loadUserAddresses();
+            }
+            
+            // Обновление корзины
+            updateCartCount();
+            
+            // Если админ, загружаем админские данные
+            if (isAdmin) {
+                loadAdminProducts();
+                loadAdminUsers();
+                loadAdminOrders();
+                loadAdminChat();
+            }
+        }
+
+        // Настройка обработчиков событий
+        function setupEventListeners() {
+            // Навигация
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const page = this.getAttribute('data-page');
+                    showPage(page);
+                    
+                    // Обновление активного состояния навигации
+                    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // Табы
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    switchTab(tabId);
+                });
+            });
+            
+            // Поиск
+            document.getElementById('search-input').addEventListener('input', function() {
+                filterProducts();
+            });
+            
+            // Фильтры
+            document.getElementById('category-filter').addEventListener('change', filterProducts);
+            document.getElementById('sort-by').addEventListener('change', filterProducts);
+            document.getElementById('price-range').addEventListener('input', function() {
+                document.getElementById('price-max').textContent = Number(this.value).toLocaleString('ru-RU');
+                filterProducts();
+            });
+            
+            // Закрытие модальных окон при клике вне их
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        closeModal(this.id);
+                    }
+                });
+            });
+        }
+
+        // Показать страницу
+        function showPage(pageId) {
+            // Скрываем все страницы
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Показываем выбранную страницу
+            document.getElementById(`${pageId}-page`).classList.add('active');
+            
+            // Обновляем навигацию
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-page') === pageId) {
+                    link.classList.add('active');
+                }
+            });
+            
+            // Загружаем данные для страницы
+            switch(pageId) {
+                case 'home':
+                    loadFeaturedProducts();
+                    break;
+                case 'catalog':
+                    filterProducts();
+                    break;
+                case 'cart':
+                    loadCart();
+                    break;
+                case 'profile':
+                    updateUIForUser();
+                    break;
+                case 'admin':
+                    updateUIForUser();
+                    break;
+                case 'chat':
+                    loadChatMessages();
+                    break;
+            }
+        }
+
+        // Переключение табов
+        function switchTab(tabId) {
+            // Убираем активное состояние у всех табов
+            const container = document.querySelector(`[data-tab="${tabId}"]`).closest('.tabs');
+            container.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Добавляем активное состояние выбранному табу
+            document.querySelector(`[data-tab="${tabId}"]`).classList.add('active');
+            
+            // Скрываем все содержимое табов
+            const tabContents = container.parentElement.querySelectorAll('.tab-content');
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Показываем выбранное содержимое
+            document.getElementById(`${tabId}-tab`).classList.add('active');
+        }
+
+        // Загрузка товаров
+        function loadProducts() {
+            const products = JSON.parse(localStorage.getItem(STORAGE_KEYS.PRODUCTS)) || [];
+            window.products = products;
+        }
+
+        // Загрузка популярных товаров для главной страницы
+        function loadFeaturedProducts() {
+            const container = document.getElementById('featured-products');
+            if (!container) return;
+            
+            // Берем первые 6 товаров
+            const featured = window.products.slice(0, 6);
+            
+            container.innerHTML = featured.map(product => `
+                <div class="product-card" onclick="showProductDetail(${product.id})">
+                    <div class="product-img" style="background-color: ${product.category === 'gaming' ? '#55595C' : '#007bff'};">
+                        ${product.category === 'gaming' ? 'GAMING PC' : 'OFFICE PC'}
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category ${product.category}">${product.category === 'gaming' ? 'Игровой ПК' : 'Офисный ПК'}</span>
+                        <h3 class="product-name">${product.name}</h3>
+                        <p class="product-specs">${product.specs}</p>
+                        <div class="product-footer">
+                            <div class="product-price">${product.price.toLocaleString('ru-RU')} руб.</div>
+                            <button class="btn btn-primary" onclick="event.stopPropagation(); addToCart(${product.id})">В корзину</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Фильтрация и сортировка товаров
+        function filterProducts() {
+            const container = document.getElementById('products-container');
+            if (!container) return;
+            
+            const searchQuery = document.getElementById('search-input').value.toLowerCase();
+            const categoryFilter = document.getElementById('category-filter').value;
+            const sortBy = document.getElementById('sort-by').value;
+            const maxPrice = parseInt(document.getElementById('price-range').value);
+            
+            let filtered = window.products.filter(product => {
+                // Фильтр по поисковому запросу
+                const matchesSearch = product.name.toLowerCase().includes(searchQuery) || 
+                                     product.description.toLowerCase().includes(searchQuery) ||
+                                     product.specs.toLowerCase().includes(searchQuery);
+                
+                // Фильтр по категории
+                const matchesCategory = categoryFilter === 'all' || product.category === categoryFilter;
+                
+                // Фильтр по цене
+                const matchesPrice = product.price <= maxPrice;
+                
+                return matchesSearch && matchesCategory && matchesPrice;
+            });
+            
+            // Сортировка
+            switch(sortBy) {
+                case 'price_asc':
+                    filtered.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price_desc':
+                    filtered.sort((a, b) => b.price - a.price);
+                    break;
+                case 'name_asc':
+                    filtered.sort((a, b) => a.name.localeCompare(b.name));
+                    break;
+                default:
+                    // По умолчанию - без сортировки
+                    break;
+            }
+            
+            // Отображение
+            container.innerHTML = filtered.map(product => `
+                <div class="product-card" onclick="showProductDetail(${product.id})">
+                    <div class="product-img" style="background-color: ${product.category === 'gaming' ? '#55595C' : '#007bff'};">
+                        ${product.category === 'gaming' ? 'GAMING PC' : 'OFFICE PC'}
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category ${product.category}">${product.category === 'gaming' ? 'Игровой ПК' : 'Офисный ПК'}</span>
+                        <h3 class="product-name">${product.name}</h3>
+                        <p class="product-specs">${product.specs}</p>
+                        <div class="product-footer">
+                            <div class="product-price">${product.price.toLocaleString('ru-RU')} руб.</div>
+                            <button class="btn btn-primary" onclick="event.stopPropagation(); addToCart(${product.id})">В корзину</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            // Сообщение если товаров не найдено
+            if (filtered.length === 0) {
+                container.innerHTML = '<div class="text-center" style="grid-column: 1 / -1; padding: 40px;"><p>Товары не найдены</p></div>';
+            }
+        }
+
+        // Сброс фильтров
+        function resetFilters() {
+            document.getElementById('search-input').value = '';
+            document.getElementById('category-filter').value = 'all';
+            document.getElementById('sort-by').value = 'default';
+            document.getElementById('price-range').value = 400000;
+            document.getElementById('price-max').textContent = '400 000';
+            
+            filterProducts();
+        }
+
+        // Показать детальную информацию о товаре
+        function showProductDetail(productId) {
+            const product = window.products.find(p => p.id === productId);
+            if (!product) return;
+            
+            document.getElementById('product-detail').innerHTML = `
+                <div class="product-detail-img" style="background-color: ${product.category === 'gaming' ? '#55595C' : '#007bff'};">
+                    ${product.category === 'gaming' ? 'GAMING PC' : 'OFFICE PC'}
+                </div>
+                <h2>${product.name}</h2>
+                <span class="product-category ${product.category}">${product.category === 'gaming' ? 'Игровой ПК' : 'Офисный ПК'}</span>
+                <p class="mt-20"><strong>Цена:</strong> <span class="product-price">${product.price.toLocaleString('ru-RU')} руб.</span></p>
+                <p class="mt-20"><strong>Характеристики:</strong> ${product.specs}</p>
+                <p class="mt-20"><strong>Описание:</strong> ${product.description}</p>
+                <p class="mt-20"><strong>На складе:</strong> ${product.stock} шт.</p>
+                <div class="d-flex justify-between mt-20">
+                    <button class="btn btn-primary" onclick="addToCart(${product.id}); closeModal('product-modal');">Добавить в корзину</button>
+                    <button class="btn btn-outline" onclick="closeModal('product-modal')">Закрыть</button>
+                </div>
+            `;
+            
+            openModal('product-modal');
+        }
+
+        // Инициализация корзины
+        function initCart() {
+            if (!window.currentUser) {
+                window.cart = [];
+                return;
+            }
+            
+            const cartKey = `pcrp_cart_${window.currentUser.id}`;
+            const cartStr = localStorage.getItem(cartKey);
+            window.cart = cartStr ? JSON.parse(cartStr) : [];
+        }
+
+        // Загрузка корзины
+        function loadCart() {
+            const emptyCart = document.getElementById('cart-empty');
+            const cartContent = document.getElementById('cart-content');
+            const cartItemsList = document.getElementById('cart-items-list');
+            
+            if (!window.currentUser) {
+                emptyCart.classList.remove('hidden');
+                emptyCart.innerHTML = '<p>Для работы с корзиной необходимо авторизоваться</p><button class="btn btn-primary mt-20" onclick="showAuthModal(\'login\')">Войти</button>';
+                cartContent.classList.add('hidden');
+                return;
+            }
+            
+            if (window.cart.length === 0) {
+                emptyCart.classList.remove('hidden');
+                cartContent.classList.add('hidden');
+                return;
+            }
+            
+            emptyCart.classList.add('hidden');
+            cartContent.classList.remove('hidden');
+            
+            // Загружаем товары в корзину
+            let subtotal = 0;
+            cartItemsList.innerHTML = window.cart.map(item => {
+                const product = window.products.find(p => p.id === item.productId);
+                if (!product) return '';
+                
+                const itemTotal = product.price * item.quantity;
+                subtotal += itemTotal;
+                
+                return `
+                    <div class="cart-item">
+                        <div class="cart-item-img" style="background-color: ${product.category === 'gaming' ? '#55595C' : '#007bff'};">
+                            ${product.category === 'gaming' ? 'GAMING' : 'OFFICE'}
+                        </div>
+                        <div class="cart-item-details">
+                            <div class="cart-item-name">${product.name}</div>
+                            <div class="cart-item-specs">${product.specs}</div>
+                        </div>
+                        <div class="cart-item-price">${(product.price * item.quantity).toLocaleString('ru-RU')} руб.</div>
+                        <div class="cart-item-quantity">
+                            <button class="quantity-btn" onclick="updateCartQuantity(${item.productId}, ${item.quantity - 1})">-</button>
+                            <span class="quantity">${item.quantity}</span>
+                            <button class="quantity-btn" onclick="updateCartQuantity(${item.productId}, ${item.quantity + 1})">+</button>
+                        </div>
+                        <button class="cart-item-remove" onclick="removeFromCart(${item.productId})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+            
+            // Обновляем суммы
+            updateCartSummary(subtotal);
+        }
+
+        // Обновление суммы в корзине
+        function updateCartSummary(subtotal) {
+            document.getElementById('cart-subtotal').textContent = subtotal.toLocaleString('ru-RU') + ' руб.';
+            
+            // Проверяем промокод
+            const promoCode = localStorage.getItem(`pcrp_promo_${window.currentUser.id}`);
+            let discount = 0;
+            
+            if (promoCode === 'PCRP2024') {
+                discount = subtotal * 0.1; // 10% скидка
+                document.getElementById('discount-row').classList.remove('hidden');
+                document.getElementById('cart-discount').textContent = `-${discount.toLocaleString('ru-RU')} руб.`;
+            } else {
+                document.getElementById('discount-row').classList.add('hidden');
+            }
+            
+            const total = subtotal - discount;
+            document.getElementById('cart-total').textContent = total.toLocaleString('ru-RU') + ' руб.';
+            
+            // Сохраняем итоговую сумму для оформления заказа
+            window.cartTotal = total;
+        }
+
+        // Обновление счетчика товаров в корзине
+        function updateCartCount() {
+            if (!window.currentUser) {
+                document.getElementById('cart-icon-count').classList.add('hidden');
+                document.getElementById('cart-header-count').classList.add('hidden');
+                return;
+            }
+            
+            const totalItems = window.cart.reduce((sum, item) => sum + item.quantity, 0);
+            
+            if (totalItems > 0) {
+                document.getElementById('cart-icon-count').textContent = totalItems;
+                document.getElementById('cart-icon-count').classList.remove('hidden');
+                document.getElementById('cart-header-count').textContent = totalItems;
+                document.getElementById('cart-header-count').classList.remove('hidden');
+            } else {
+                document.getElementById('cart-icon-count').classList.add('hidden');
+                document.getElementById('cart-header-count').classList.add('hidden');
+            }
+        }
+
+        // Добавление товара в корзину
+        function addToCart(productId) {
+            if (!window.currentUser) {
+                showAuthModal('login');
+                return;
+            }
+            
+            const product = window.products.find(p => p.id === productId);
+            if (!product) return;
+            
+            // Проверяем наличие товара
+            if (product.stock <= 0) {
+                showAlert('Товар отсутствует на складе', 'error');
+                return;
+            }
+            
+            // Ищем товар в корзине
+            const cartItem = window.cart.find(item => item.productId === productId);
+            
+            if (cartItem) {
+                // Увеличиваем количество, если товар уже в корзине
+                cartItem.quantity += 1;
+            } else {
+                // Добавляем новый товар
+                window.cart.push({
+                    productId: productId,
+                    quantity: 1
+                });
+            }
+            
+            // Сохраняем корзину
+            saveCart();
+            
+            // Обновляем интерфейс
+            updateCartCount();
+            
+            // Показываем уведомление
+            showAlert(`Товар "${product.name}" добавлен в корзину`, 'success');
+            
+            // Если мы на странице корзины, обновляем её
+            if (document.getElementById('cart-page').classList.contains('active')) {
+                loadCart();
+            }
+        }
+
+        // Обновление количества товара в корзине
+        function updateCartQuantity(productId, newQuantity) {
+            if (newQuantity < 1) {
+                removeFromCart(productId);
+                return;
+            }
+            
+            const product = window.products.find(p => p.id === productId);
+            if (!product) return;
+            
+            // Проверяем наличие товара
+            if (newQuantity > product.stock) {
+                showAlert(`На складе только ${product.stock} шт. этого товара`, 'error');
+                return;
+            }
+            
+            // Обновляем количество
+            const cartItem = window.cart.find(item => item.productId === productId);
+            if (cartItem) {
+                cartItem.quantity = newQuantity;
+            }
+            
+            // Сохраняем корзину
+            saveCart();
+            
+            // Обновляем интерфейс
+            loadCart();
+            updateCartCount();
+        }
+
+        // Удаление товара из корзины
+        function removeFromCart(productId) {
+            window.cart = window.cart.filter(item => item.productId !== productId);
+            saveCart();
+            loadCart();
+            updateCartCount();
+        }
+
+        // Сохранение корзины
+        function saveCart() {
+            if (!window.currentUser) return;
+            
+            const cartKey = `pcrp_cart_${window.currentUser.id}`;
+            localStorage.setItem(cartKey, JSON.stringify(window.cart));
+        }
+
+        // Применение промокода
+        function applyPromo() {
+            if (!window.currentUser) return;
+            
+            const promoInput = document.getElementById('promo-code');
+            const promoCode = promoInput.value.trim();
+            
+            if (promoCode === 'PCRP2024') {
+                localStorage.setItem(`pcrp_promo_${window.currentUser.id}`, promoCode);
+                showAlert('Промокод применен! Скидка 10%', 'success');
+                loadCart();
+            } else {
+                showAlert('Неверный промокод', 'error');
+            }
+        }
+
+        // Оформление заказа
+        function checkout() {
+            if (!window.currentUser) {
+                showAuthModal('login');
+                return;
+            }
+            
+            if (window.cart.length === 0) {
+                showAlert('Корзина пуста', 'error');
+                return;
+            }
+            
+            // Проверяем баланс
+            if (window.currentUser.balance < window.cartTotal) {
+                showAlert('Недостаточно средств на балансе', 'error');
+                return;
+            }
+            
+            // Проверяем наличие товаров
+            for (const item of window.cart) {
+                const product = window.products.find(p => p.id === item.productId);
+                if (!product || product.stock < item.quantity) {
+                    showAlert(`Товар "${product ? product.name : 'Неизвестный товар'}" недоступен в нужном количестве`, 'error');
+                    return;
+                }
+            }
+            
+            // Спрашиваем адрес доставки
+            if (window.currentUser.addresses.length === 0) {
+                showAlert('Добавьте адрес доставки перед оформлением заказа', 'error');
+                showPage('profile');
+                switchTab('addresses');
+                showAddressModal();
+                return;
+            }
+            
+            // Используем первый адрес (в реальном приложении нужно дать выбор)
+            const address = window.currentUser.addresses[0];
+            
+            // Создаем заказ
+            const orderId = Date.now();
+            const order = {
+                id: orderId,
+                userId: window.currentUser.id,
+                date: new Date().toISOString(),
+                items: window.cart.map(item => {
+                    const product = window.products.find(p => p.id === item.productId);
+                    return {
+                        productId: item.productId,
+                        name: product.name,
+                        price: product.price,
+                        quantity: item.quantity
+                    };
+                }),
+                total: window.cartTotal,
+                address: address.text,
+                status: 'Оформляется',
+                reviews: []
+            };
+            
+            // Обновляем баланс пользователя
+            window.currentUser.balance -= window.cartTotal;
+            
+            // Обновляем остатки товаров
+            for (const item of window.cart) {
+                const productIndex = window.products.findIndex(p => p.id === item.productId);
+                if (productIndex !== -1) {
+                    window.products[productIndex].stock -= item.quantity;
+                }
+            }
+            
+            // Добавляем заказ пользователю
+            window.currentUser.orders.push(order);
+            
+            // Сохраняем все изменения
+            saveUserData();
+            saveProducts();
+            
+            // Очищаем корзину
+            window.cart = [];
+            saveCart();
+            
+            // Обновляем интерфейс
+            updateCartCount();
+            updateUIForUser();
+            
+            // Показываем чек
+            showReceipt(order);
+            
+            showAlert('Заказ успешно оформлен!', 'success');
+        }
+
+        // Показать чек
+        function showReceipt(order) {
+            document.getElementById('receipt-content').innerHTML = `
+                <h3 class="text-center">Заказ №${order.id}</h3>
+                <p><strong>Дата:</strong> ${new Date(order.date).toLocaleString('ru-RU')}</p>
+                <p><strong>Адрес доставки:</strong> ${order.address}</p>
+                <p><strong>Статус:</strong> ${order.status}</p>
+                
+                <h4 class="mt-20">Состав заказа:</h4>
+                <ul>
+                    ${order.items.map(item => `
+                        <li>${item.name} - ${item.quantity} x ${item.price.toLocaleString('ru-RU')} руб. = ${(item.quantity * item.price).toLocaleString('ru-RU')} руб.</li>
+                    `).join('')}
+                </ul>
+                
+                <div class="summary-total mt-20">
+                    <strong>Итого:</strong> ${order.total.toLocaleString('ru-RU')} руб.
+                </div>
+                
+                <div class="text-center mt-20">
+                    <button class="btn btn-primary" onclick="closeModal('receipt-modal'); showPage('profile');">Перейти в личный кабинет</button>
+                </div>
+            `;
+            
+            openModal('receipt-modal');
+        }
+
+        // Загрузка заказов пользователя
+        function loadUserOrders() {
+            const container = document.getElementById('user-orders');
+            if (!container) return;
+            
+            if (!window.currentUser || window.currentUser.orders.length === 0) {
+                container.innerHTML = '<p>У вас пока нет заказов</p>';
+                return;
+            }
+            
+            // Сортируем заказы по дате (новые сверху)
+            const orders = [...window.currentUser.orders].sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            container.innerHTML = orders.map(order => `
+                <div class="cart-summary mb-20">
+                    <div class="summary-row">
+                        <span><strong>Заказ №${order.id}</strong></span>
+                        <span>${new Date(order.date).toLocaleString('ru-RU')}</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Статус:</span>
+                        <span><strong>${order.status}</strong></span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Адрес доставки:</span>
+                        <span>${order.address}</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Товары:</span>
+                        <span>${order.items.length} шт.</span>
+                    </div>
+                    <div class="summary-row summary-total">
+                        <span>Сумма:</span>
+                        <span>${order.total.toLocaleString('ru-RU')} руб.</span>
+                    </div>
+                    
+                    ${order.status === 'Уже приехал' ? `
+                        <button class="btn btn-success mt-10" onclick="pickupOrder(${order.id})">Забрать</button>
+                    ` : ''}
+                    
+                    ${order.status === 'Завершен' && order.reviews.length === 0 ? `
+                        <button class="btn btn-outline mt-10" onclick="showReviewModal(${order.id})">Оставить отзыв</button>
+                    ` : ''}
+                    
+                    ${order.reviews.length > 0 ? `
+                        <div class="reviews mt-10">
+                            <h5>Ваш отзыв:</h5>
+                            ${order.reviews.map(review => `
+                                <div class="review">
+                                    <div class="review-header">
+                                        <span>${new Date(review.date).toLocaleString('ru-RU')}</span>
+                                        <span>Оценка: ${review.rating}/5</span>
+                                    </div>
+                                    <p>${review.text}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    ` : ''}
+                </div>
+            `).join('');
+        }
+
+        // Загрузка адресов пользователя
+        function loadUserAddresses() {
+            const container = document.getElementById('user-addresses');
+            if (!container) return;
+            
+            if (!window.currentUser || window.currentUser.addresses.length === 0) {
+                container.innerHTML = '<p>У вас пока нет сохраненных адресов</p>';
+                return;
+            }
+            
+            container.innerHTML = window.currentUser.addresses.map((address, index) => `
+                <div class="cart-summary mb-10">
+                    <div class="summary-row">
+                        <span><strong>${address.name}</strong></span>
+                        <button class="btn btn-outline" onclick="deleteAddress(${index})">Удалить</button>
+                    </div>
+                    <div class="summary-row">
+                        <span>${address.text}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Функция "Забрать" для заказа
+        function pickupOrder(orderId) {
+            if (!window.currentUser) return;
+            
+            // Находим заказ
+            const orderIndex = window.currentUser.orders.findIndex(o => o.id === orderId);
+            if (orderIndex === -1) return;
+            
+            // Меняем статус
+            window.currentUser.orders[orderIndex].status = 'Завершен';
+            
+            // Сохраняем изменения
+            saveUserData();
+            
+            // Обновляем интерфейс
+            loadUserOrders();
+            
+            showAlert('Заказ успешно завершен!', 'success');
+        }
+
+        // Показать модальное окно отзыва
+        function showReviewModal(orderId) {
+            // В реальном приложении здесь была бы форма для отзыва
+            // Для демонстрации просто создаем тестовый отзыв
+            const orderIndex = window.currentUser.orders.findIndex(o => o.id === orderId);
+            if (orderIndex === -1) return;
+            
+            const review = {
+                date: new Date().toISOString(),
+                rating: 5,
+                text: 'Отличный товар, все работает прекрасно! Рекомендую.'
+            };
+            
+            window.currentUser.orders[orderIndex].reviews.push(review);
+            
+            // Сохраняем изменения
+            saveUserData();
+            
+            // Обновляем интерфейс
+            loadUserOrders();
+            
+            showAlert('Отзыв успешно добавлен!', 'success');
+        }
+
+        // Добавление адреса
+        function showAddressModal() {
+            // Сбросим форму
+            document.getElementById('address-name').value = '';
+            document.getElementById('address-text').value = '';
+            
+            openModal('address-modal');
+        }
+
+        // Сохранение адреса
+        function saveAddress() {
+            const name = document.getElementById('address-name').value.trim();
+            const text = document.getElementById('address-text').value.trim();
+            
+            if (!name || !text) {
+                showAlert('Заполните все поля', 'error');
+                return;
+            }
+            
+            if (!window.currentUser) return;
+            
+            // Добавляем адрес
+            window.currentUser.addresses.push({
+                name: name,
+                text: text
+            });
+            
+            // Сохраняем изменения
+            saveUserData();
+            
+            // Закрываем модальное окно
+            closeModal('address-modal');
+            
+            // Обновляем интерфейс
+            loadUserAddresses();
+            
+            showAlert('Адрес успешно добавлен', 'success');
+        }
+
+        // Удаление адреса
+        function deleteAddress(index) {
+            if (!window.currentUser) return;
+            
+            window.currentUser.addresses.splice(index, 1);
+            saveUserData();
+            loadUserAddresses();
+            showAlert('Адрес удален', 'success');
+        }
+
+        // Авторизация
+        function showAuthModal(mode) {
+            switchAuthTab(mode);
+            openModal('auth-modal');
+        }
+
+        // Переключение вкладок авторизации
+        function switchAuthTab(mode) {
+            const loginTab = document.querySelector('#auth-tabs .tab:nth-child(1)');
+            const registerTab = document.querySelector('#auth-tabs .tab:nth-child(2)');
+            const loginForm = document.getElementById('login-form');
+            const registerForm = document.getElementById('register-form');
+            
+            if (mode === 'login') {
+                loginTab.classList.add('active');
+                registerTab.classList.remove('active');
+                loginForm.classList.remove('hidden');
+                registerForm.classList.add('hidden');
+                document.getElementById('auth-modal-title').textContent = 'Вход в аккаунт';
+            } else {
+                loginTab.classList.remove('active');
+                registerTab.classList.add('active');
+                loginForm.classList.add('hidden');
+                registerForm.classList.remove('hidden');
+                document.getElementById('auth-modal-title').textContent = 'Регистрация';
+            }
+            
+            // Очищаем ошибки
+            document.getElementById('login-error').classList.add('hidden');
+            document.getElementById('register-error').classList.add('hidden');
+        }
+
+        // Вход
+        function login() {
+            const username = document.getElementById('login-username').value.trim();
+            const password = document.getElementById('login-password').value.trim();
+            
+            if (!username || !password) {
+                showError('login-error', 'Заполните все поля');
+                return;
+            }
+            
+            const users = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS));
+            const user = users.find(u => u.username === username && checkPassword(password, u.password));
+            
+            if (!user) {
+                showError('login-error', 'Неверное имя пользователя или пароль');
+                return;
+            }
+            
+            // Сохраняем текущего пользователя
+            window.currentUser = user;
+            sessionStorage.setItem(STORAGE_KEYS.CURRENT_USER, JSON.stringify(user));
+            
+            // Инициализируем корзину
+            initCart();
+            
+            // Обновляем интерфейс
+            updateUIForUser();
+            
+            // Закрываем модальное окно
+            closeModal('auth-modal');
+            
+            // Очищаем форму
+            document.getElementById('login-username').value = '';
+            document.getElementById('login-password').value = '';
+            
+            showAlert(`Добро пожаловать, ${user.username}!`, 'success');
+            
+            // Показываем страницу профиля
+            showPage('profile');
+        }
+
+        // Регистрация
+        function register() {
+            const username = document.getElementById('register-username').value.trim();
+            const email = document.getElementById('register-email').value.trim();
+            const password = document.getElementById('register-password').value.trim();
+            const passwordConfirm = document.getElementById('register-password-confirm').value.trim();
+            
+            if (!username || !email || !password || !passwordConfirm) {
+                showError('register-error', 'Заполните все поля');
+                return;
+            }
+            
+            if (password !== passwordConfirm) {
+                showError('register-error', 'Пароли не совпадают');
+                return;
+            }
+            
+            if (password.length < 6) {
+                showError('register-error', 'Пароль должен содержать минимум 6 символов');
+                return;
+            }
+            
+            const users = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS));
+            
+            // Проверяем, существует ли пользователь с таким именем
+            if (users.find(u => u.username === username)) {
+                showError('register-error', 'Пользователь с таким именем уже существует');
+                return;
+            }
+            
+            // Проверяем, существует ли пользователь с таким email
+            if (users.find(u => u.email === email)) {
+                showError('register-error', 'Пользователь с таким email уже существует');
+                return;
+            }
+            
+            // Создаем нового пользователя
+            const newUser = {
+                id: Date.now(),
+                username: username,
+                email: email,
+                password: hashPassword(password),
+                role: 'user',
+                balance: 50000, // Начальный баланс 50 000 руб.
+                addresses: [],
+                orders: []
+            };
+            
+            // Добавляем пользователя
+            users.push(newUser);
+            localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users));
+            
+            // Автоматически входим
+            window.currentUser = newUser;
+            sessionStorage.setItem(STORAGE_KEYS.CURRENT_USER, JSON.stringify(newUser));
+            
+            // Инициализируем корзину
+            initCart();
+            
+            // Обновляем интерфейс
+            updateUIForUser();
+            
+            // Закрываем модальное окно
+            closeModal('auth-modal');
+            
+            // Очищаем форму
+            document.getElementById('register-username').value = '';
+            document.getElementById('register-email').value = '';
+            document.getElementById('register-password').value = '';
+            document.getElementById('register-password-confirm').value = '';
+            
+            showAlert(`Регистрация успешна! На ваш баланс начислено 50 000 руб.`, 'success');
+            
+            // Показываем страницу профиля
+            showPage('profile');
+        }
+
+        // Выход
+        function logout() {
+            window.currentUser = null;
+            sessionStorage.removeItem(STORAGE_KEYS.CURRENT_USER);
+            window.cart = [];
+            
+            updateUIForUser();
+            showPage('home');
+            
+            showAlert('Вы вышли из аккаунта', 'success');
+        }
+
+        // АДМИН-ПАНЕЛЬ
+
+        // Загрузка товаров для админа
+        function loadAdminProducts() {
+            const container = document.getElementById('admin-products-list');
+            if (!container) return;
+            
+            container.innerHTML = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Название</th>
+                            <th>Категория</th>
+                            <th>Цена</th>
+                            <th>Остаток</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${window.products.map(product => `
+                            <tr>
+                                <td>${product.id}</td>
+                                <td>${product.name}</td>
+                                <td>${product.category === 'gaming' ? 'Игровой' : 'Офисный'}</td>
+                                <td>${product.price.toLocaleString('ru-RU')} руб.</td>
+                                <td>${product.stock} шт.</td>
+                                <td>
+                                    <button class="btn btn-outline" onclick="showProductModal(${product.id})">Редактировать</button>
+                                    <button class="btn btn-outline" onclick="deleteProduct(${product.id})" style="margin-left: 5px;">Удалить</button>
+                                </td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+
+        // Загрузка пользователей для админа
+        function loadAdminUsers() {
+            const container = document.getElementById('admin-users-list');
+            if (!container) return;
+            
+            const users = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS)).filter(u => u.role !== 'admin');
+            
+            container.innerHTML = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Имя</th>
+                            <th>Email</th>
+                            <th>Баланс</th>
+                            <th>Заказы</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${users.map(user => `
+                            <tr>
+                                <td>${user.id}</td>
+                                <td>${user.username}</td>
+                                <td>${user.email}</td>
+                                <td>
+                                    <div class="d-flex align-center">
+                                        <span>${user.balance.toLocaleString('ru-RU')} руб.</span>
+                                        <input type="number" id="balance-${user.id}" value="${user.balance}" style="width: 100px; margin-left: 10px;">
+                                        <button class="btn btn-outline" onclick="updateUserBalance(${user.id})" style="margin-left: 5px;">Изменить</button>
+                                    </div>
+                                </td>
+                                <td>${user.orders.length}</td>
+                                <td>
+                                    <button class="btn btn-outline" onclick="viewUserOrders(${user.id})">Просмотреть заказы</button>
+                                </td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+
+        // Загрузка заказов для админа
+        function loadAdminOrders() {
+            const container = document.getElementById('admin-orders-list');
+            if (!container) return;
+            
+            // Собираем все заказы всех пользователей
+            const users = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS));
+            const allOrders = [];
+            
+            users.forEach(user => {
+                user.orders.forEach(order => {
+                    allOrders.push({
+                        ...order,
+                        userName: user.username
+                    });
+                });
+            });
+            
+            // Сортируем по дате (новые сверху)
+            allOrders.sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            container.innerHTML = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Пользователь</th>
+                            <th>Дата</th>
+                            <th>Сумма</th>
+                            <th>Статус</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${allOrders.map(order => `
+                            <tr>
+                                <td>${order.id}</td>
+                                <td>${order.userName}</td>
+                                <td>${new Date(order.date).toLocaleString('ru-RU')}</td>
+                                <td>${order.total.toLocaleString('ru-RU')} руб.</td>
+                                <td>
+                                    <select id="status-${order.id}" onchange="updateOrderStatus(${order.id}, ${order.userId})">
+                                        <option value="Оформляется" ${order.status === 'Оформляется' ? 'selected' : ''}>Оформляется</option>
+                                        <option value="Собирается" ${order.status === 'Собирается' ? 'selected' : ''}>Собирается</option>
+                                        <option value="Едет" ${order.status === 'Едет' ? 'selected' : ''}>Едет</option>
+                                        <option value="Уже приехал" ${order.status === 'Уже приехал' ? 'selected' : ''}>Уже приехал</option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <button class="btn btn-outline" onclick="viewOrderDetails(${order.id}, ${order.userId})">Подробнее</button>
+                                </td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+
+        // Загрузка чата для админа
+        function loadAdminChat() {
+            const container = document.getElementById('admin-chat-content');
+            if (!container) return;
+            
+            // Получаем уникальных пользователей, которые писали в чат
+            const chat = JSON.parse(localStorage.getItem(STORAGE_KEYS.CHAT));
+            const users = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS));
+            
+            // Собираем список пользователей
+            const userIds = [...new Set(chat.filter(m => m.from !== 'admin').map(m => m.from))];
+            const userList = userIds.map(userId => {
+                const user = users.find(u => u.id.toString() === userId);
+                return {
+                    id: userId,
+                    name: user ? user.username : `Пользователь ${userId}`
+                };
+            });
+            
+            container.innerHTML = `
+                <div class="d-flex" style="height: 500px;">
+                    <div style="width: 200px; border-right: 1px solid #ddd; padding-right: 15px;">
+                        <h4>Пользователи</h4>
+                        <ul id="admin-chat-users" style="list-style: none; padding: 0;">
+                            ${userList.map(user => `
+                                <li style="padding: 10px; cursor: pointer; border-bottom: 1px solid #eee;" onclick="loadAdminChatWithUser('${user.id}')">
+                                    ${user.name}
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                    <div style="flex-grow: 1; padding-left: 15px; display: flex; flex-direction: column;">
+                        <h4 id="admin-chat-with">Выберите пользователя</h4>
+                        <div id="admin-chat-messages" style="flex-grow: 1; overflow-y: auto; margin-bottom: 15px;">
+                            <!-- Сообщения будут загружены здесь -->
+                        </div>
+                        <div class="d-flex">
+                            <input type="text" id="admin-chat-input" placeholder="Введите сообщение..." style="flex-grow: 1; padding: 10px;">
+                            <button class="btn btn-primary" onclick="sendAdminMessage()">Отправить</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Показать модальное окно товара (для админа)
+        function showProductModal(productId) {
+            if (productId) {
+                // Редактирование существующего товара
+                const product = window.products.find(p => p.id === productId);
+                if (!product) return;
+                
+                document.getElementById('admin-product-modal-title').textContent = 'Редактирование товара';
+                document.getElementById('admin-product-name').value = product.name;
+                document.getElementById('admin-product-category').value = product.category;
+                document.getElementById('admin-product-price').value = product.price;
+                document.getElementById('admin-product-stock').value = product.stock;
+                document.getElementById('admin-product-specs').value = product.specs;
+                document.getElementById('admin-product-description').value = product.description;
+                
+                window.editingProductId = productId;
+            } else {
+                // Добавление нового товара
+                document.getElementById('admin-product-modal-title').textContent = 'Добавление товара';
+                document.getElementById('admin-product-name').value = '';
+                document.getElementById('admin-product-category').value = 'gaming';
+                document.getElementById('admin-product-price').value = '';
+                document.getElementById('admin-product-stock').value = '';
+                document.getElementById('admin-product-specs').value = '';
+                document.getElementById('admin-product-description').value = '';
+                
+                window.editingProductId = null;
+            }
+            
+            openModal('admin-product-modal');
+        }
+
+        // Сохранение товара (админ)
+        function saveProduct() {
+            const name = document.getElementById('admin-product-name').value.trim();
+            const category = document.getElementById('admin-product-category').value;
+            const price = parseInt(document.getElementById('admin-product-price').value);
+            const stock = parseInt(document.getElementById('admin-product-stock').value);
+            const specs = document.getElementById('admin-product-specs').value.trim();
+            const description = document.getElementById('admin-product-description').value.trim();
+            
+            if (!name || !price || !stock || !specs || !description) {
+                showAlert('Заполните все поля', 'error');
+                return;
+            }
+            
+            if (window.editingProductId) {
+                // Редактирование существующего товара
+                const index = window.products.findIndex(p => p.id === window.editingProductId);
+                if (index !== -1) {
+                    window.products[index] = {
+                        ...window.products[index],
+                        name,
+                        category,
+                        price,
+                        stock,
+                        specs,
+                        description
+                    };
+                }
+            } else {
+                // Добавление нового товара
+                const newId = Math.max(...window.products.map(p => p.id)) + 1;
+                window.products.push({
+                    id: newId,
+                    name,
+                    category,
+                    price,
+                    stock,
+                    specs,
+                    description,
+                    image: category === 'gaming' ? 'gaming' : 'office'
+                });
+            }
+            
+            // Сохраняем изменения
+            saveProducts();
+            
+            // Закрываем модальное окно
+            closeModal('admin-product-modal');
+            
+            // Обновляем интерфейс
+            loadAdminProducts();
+            filterProducts(); // Обновляем каталог если он открыт
+            
+            showAlert('Товар успешно сохранен', 'success');
+        }
+
+        // Удаление товара (админ)
+        function deleteProduct(productId) {
+            if (!confirm('Вы уверены, что хотите удалить этот товар?')) return;
+            
+            window.products = window.products.filter(p => p.id !== productId);
+            saveProducts();
+            loadAdminProducts();
+            filterProducts(); // Обновляем каталог если он открыт
+            
+            showAlert('Товар удален', 'success');
+        }
+
+        // Обновление баланса пользователя (админ)
+        function updateUserBalance(userId) {
+            const input = document.getElementById(`balance-${userId}`);
+            const newBalance = parseInt(input.value);
+            
+            if (isNaN(newBalance)) {
+                showAlert('Введите корректную сумму', 'error');
+                return;
+            }
+            
+            const users = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS));
+            const userIndex = users.findIndex(u => u.id === userId);
+            
+            if (userIndex !== -1) {
+                users[userIndex].balance = newBalance;
+                localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users));
+                
+                // Если текущий пользователь обновляет свой баланс, обновляем данные
+                if (window.currentUser && window.currentUser.id === userId) {
+                    window.currentUser.balance = newBalance;
+                    sessionStorage.setItem(STORAGE_KEYS.CURRENT_USER, JSON.stringify(window.currentUser));
+                    updateUIForUser();
+                }
+                
+                showAlert('Баланс обновлен', 'success');
+                loadAdminUsers();
+            }
+        }
+
+        // Просмотр заказов пользователя (админ)
+        function viewUserOrders(userId) {
+            const users = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS));
+            const user = users.find(u => u.id === userId);
+            
+            if (!user) return;
+            
+            alert(`Заказы пользователя ${user.username}:\n\n` + 
+                user.orders.map(o => `Заказ №${o.id} - ${o.total.toLocaleString('ru-RU')} руб. - ${o.status}`).join('\n'));
+        }
+
+        // Обновление статуса заказа (админ)
+        function updateOrderStatus(orderId, userId) {
+            const select = document.getElementById(`status-${orderId}`);
+            const newStatus = select.value;
+            
+            const users = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS));
+            const userIndex = users.findIndex(u => u.id === userId);
+            
+            if (userIndex !== -1) {
+                const orderIndex = users[userIndex].orders.findIndex(o => o.id === orderId);
+                if (orderIndex !== -1) {
+                    users[userIndex].orders[orderIndex].status = newStatus;
+                    localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users));
+                    
+                    // Если текущий пользователь обновляет статус своего заказа, обновляем данные
+                    if (window.currentUser && window.currentUser.id === userId) {
+                        const userOrderIndex = window.currentUser.orders.findIndex(o => o.id === orderId);
+                        if (userOrderIndex !== -1) {
+                            window.currentUser.orders[userOrderIndex].status = newStatus;
+                            sessionStorage.setItem(STORAGE_KEYS.CURRENT_USER, JSON.stringify(window.currentUser));
+                            
+                            // Обновляем интерфейс если открыт профиль
+                            if (document.getElementById('profile-page').classList.contains('active')) {
+                                loadUserOrders();
+                            }
+                        }
+                    }
+                    
+                    showAlert('Статус заказа обновлен', 'success');
+                }
+            }
+        }
+
+        // Просмотр деталей заказа (админ)
+        function viewOrderDetails(orderId, userId) {
+            const users = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS));
+            const user = users.find(u => u.id === userId);
+            if (!user) return;
+            
+            const order = user.orders.find(o => o.id === orderId);
+            if (!order) return;
+            
+            alert(`Детали заказа №${order.id}:\n\n` +
+                `Пользователь: ${user.username}\n` +
+                `Дата: ${new Date(order.date).toLocaleString('ru-RU')}\n` +
+                `Статус: ${order.status}\n` +
+                `Адрес: ${order.address}\n` +
+                `Товары:\n${order.items.map(i => `  - ${i.name} (${i.quantity} x ${i.price.toLocaleString('ru-RU')} руб.)`).join('\n')}\n` +
+                `Итого: ${order.total.toLocaleString('ru-RU')} руб.`);
+        }
+
+        // Загрузка чата с пользователем (админ)
+        function loadAdminChatWithUser(userId) {
+            window.adminChatWith = userId;
+            
+            const users = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS));
+            const user = users.find(u => u.id.toString() === userId);
+            const userName = user ? user.username : `Пользователь ${userId}`;
+            
+            document.getElementById('admin-chat-with').textContent = `Чат с ${userName}`;
+            
+            // Загружаем сообщения
+            loadAdminChatMessages(userId);
+        }
+
+        // Загрузка сообщений чата (админ)
+        function loadAdminChatMessages(userId) {
+            const container = document.getElementById('admin-chat-messages');
+            if (!container) return;
+            
+            const chat = JSON.parse(localStorage.getItem(STORAGE_KEYS.CHAT));
+            const userMessages = chat.filter(m => (m.from === userId && m.to === 'admin') || (m.from === 'admin' && m.to === userId));
+            
+            container.innerHTML = userMessages.map(msg => `
+                <div class="message ${msg.from === 'admin' ? 'admin' : 'user'}">
+                    <div><strong>${msg.from === 'admin' ? 'Админ' : 'Пользователь'}:</strong> ${msg.text}</div>
+                    <div style="font-size: 0.8rem; color: #666; margin-top: 5px;">${new Date(msg.timestamp).toLocaleString('ru-RU')}</div>
+                </div>
+            `).join('');
+            
+            // Прокручиваем вниз
+            container.scrollTop = container.scrollHeight;
+        }
+
+        // Отправка сообщения (админ)
+        function sendAdminMessage() {
+            if (!window.adminChatWith) {
+                showAlert('Выберите пользователя для общения', 'error');
+                return;
+            }
+            
+            const input = document.getElementById('admin-chat-input');
+            const text = input.value.trim();
+            
+            if (!text) return;
+            
+            const chat = JSON.parse(localStorage.getItem(STORAGE_KEYS.CHAT));
+            chat.push({
+                from: 'admin',
+                to: window.adminChatWith,
+                text: text,
+                timestamp: new Date().toISOString()
+            });
+            
+            localStorage.setItem(STORAGE_KEYS.CHAT, JSON.stringify(chat));
+            
+            // Очищаем поле ввода
+            input.value = '';
+            
+            // Обновляем сообщения
+            loadAdminChatMessages(window.adminChatWith);
+        }
+
+        // ЧАТ ПОДДЕРЖКИ (для пользователей)
+
+        // Загрузка сообщений чата
+        function loadChatMessages() {
+            if (!window.currentUser) return;
+            
+            const container = document.getElementById('chat-messages');
+            const widgetContainer = document.getElementById('chat-widget-messages');
+            
+            if (!container && !widgetContainer) return;
+            
+            const chat = JSON.parse(localStorage.getItem(STORAGE_KEYS.CHAT));
+            const userMessages = chat.filter(m => 
+                (m.from === window.currentUser.id.toString() && m.to === 'admin') || 
+                (m.from === 'admin' && m.to === window.currentUser.id.toString())
+            );
+            
+            const messagesHTML = userMessages.map(msg => `
+                <div class="message ${msg.from === window.currentUser.id.toString() ? 'user' : 'admin'}">
+                    <div><strong>${msg.from === window.currentUser.id.toString() ? 'Вы' : 'Админ'}:</strong> ${msg.text}</div>
+                    <div style="font-size: 0.8rem; color: #666; margin-top: 5px;">${new Date(msg.timestamp).toLocaleString('ru-RU')}</div>
+                </div>
+            `).join('');
+            
+            if (container) container.innerHTML = messagesHTML;
+            if (widgetContainer) widgetContainer.innerHTML = messagesHTML;
+            
+            // Прокручиваем вниз
+            if (container) container.scrollTop = container.scrollHeight;
+            if (widgetContainer) widgetContainer.scrollTop = widgetContainer.scrollHeight;
+        }
+
+        // Отправка сообщения (пользователь)
+        function sendMessage() {
+            if (!window.currentUser) return;
+            
+            const input = document.getElementById('chat-message-input');
+            const text = input.value.trim();
+            
+            if (!text) return;
+            
+            const chat = JSON.parse(localStorage.getItem(STORAGE_KEYS.CHAT));
+            chat.push({
+                from: window.currentUser.id.toString(),
+                to: 'admin',
+                text: text,
+                timestamp: new Date().toISOString()
+            });
+            
+            localStorage.setItem(STORAGE_KEYS.CHAT, JSON.stringify(chat));
+            
+            // Очищаем поле ввода
+            input.value = '';
+            
+            // Обновляем сообщения
+            loadChatMessages();
+            
+            // Обновляем админский чат если админ онлайн
+            if (window.adminChatWith === window.currentUser.id.toString()) {
+                loadAdminChatMessages(window.currentUser.id.toString());
+            }
+        }
+
+        // Отправка сообщения из виджета
+        function sendWidgetMessage() {
+            if (!window.currentUser) return;
+            
+            const input = document.getElementById('chat-widget-input');
+            const text = input.value.trim();
+            
+            if (!text) return;
+            
+            const chat = JSON.parse(localStorage.getItem(STORAGE_KEYS.CHAT));
+            chat.push({
+                from: window.currentUser.id.toString(),
+                to: 'admin',
+                text: text,
+                timestamp: new Date().toISOString()
+            });
+            
+            localStorage.setItem(STORAGE_KEYS.CHAT, JSON.stringify(chat));
+            
+            // Очищаем поле ввода
+            input.value = '';
+            
+            // Обновляем сообщения
+            loadChatMessages();
+            
+            // Обновляем админский чат если админ онлайн
+            if (window.adminChatWith === window.currentUser.id.toString()) {
+                loadAdminChatMessages(window.currentUser.id.toString());
+            }
+        }
+
+        // Переключение виджета чата
+        function toggleChatWidget() {
+            const widget = document.getElementById('chat-widget-container');
+            widget.classList.toggle('active');
+            
+            // Загружаем сообщения при открытии
+            if (widget.classList.contains('active')) {
+                loadChatMessages();
+            }
+        }
+
+        // Загрузка чата
+        function loadChat() {
+            // Инициализируем данные чата
+            if (!localStorage.getItem(STORAGE_KEYS.CHAT)) {
+                localStorage.setItem(STORAGE_KEYS.CHAT, JSON.stringify([]));
+            }
+            
+            // Загружаем сообщения если пользователь авторизован
+            if (window.currentUser) {
+                loadChatMessages();
+            }
+        }
+
+        // ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
+
+        // Сохранение данных пользователей
+        function saveUserData() {
+            const users = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS));
+            const userIndex = users.findIndex(u => u.id === window.currentUser.id);
+            
+            if (userIndex !== -1) {
+                users[userIndex] = window.currentUser;
+                localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users));
+                sessionStorage.setItem(STORAGE_KEYS.CURRENT_USER, JSON.stringify(window.currentUser));
+            }
+        }
+
+        // Сохранение товаров
+        function saveProducts() {
+            localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(window.products));
+        }
+
+        // Открытие модального окна
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        // Закрытие модального окна
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // Показать ошибку
+        function showError(elementId, message) {
+            const element = document.getElementById(elementId);
+            element.textContent = message;
+            element.classList.remove('hidden');
+        }
+
+        // Показать уведомление
+        function showAlert(message, type = 'success') {
+            // Создаем элемент уведомления
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type}`;
+            alert.textContent = message;
+            alert.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                z-index: 2000;
+                max-width: 300px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            `;
+            
+            document.body.appendChild(alert);
+            
+            // Удаляем уведомление через 3 секунды
+            setTimeout(() => {
+                alert.remove();
+            }, 3000);
+        }
+
+        // Инициализация при загрузке страницы
+        window.onload = function() {
+            // Обновляем цену в фильтре
+            const priceRange = document.getElementById('price-range');
+            const priceMax = document.getElementById('price-max');
+            
+            if (priceRange && priceMax) {
+                priceRange.addEventListener('input', function() {
+                    priceMax.textContent = Number(this.value).toLocaleString('ru-RU');
+                });
+            }
+            
+            // Загружаем популярные товары на главную
+            loadFeaturedProducts();
+        };
+    </script>
+</body>
+</html>
